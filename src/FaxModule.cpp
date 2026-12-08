@@ -171,7 +171,8 @@ struct FaxModule : Module {
 					seenLines = m.lines;
 					paper.store(m.printed);
 				}
-				phoneShown.store(v.engine.blend >= 0.5f, std::memory_order_relaxed);
+				// The line the first channel is on: the switch, flipped by the LINE gate. The keys show this.
+				phoneShown.store(phone, std::memory_order_relaxed);
 			}
 		}
 		outputs[OUT_L_OUTPUT].setChannels(channels);
@@ -207,7 +208,8 @@ struct FaxLabels : Widget {
 		kit::header(vg, title, kit::BRIGHT, 60.96f, "FAX", "SOUND > PAPER > SOUND");
 
 		// the line switch's words (the switch's frames only colour the halves)
-		bool phone = module && module->params[FaxModule::LINE_PARAM].getValue() > 0.5f;
+		// the line playing (switch flipped by the LINE gate), not just the switch
+		bool phone = module && module->phoneShown.load(std::memory_order_relaxed);
 		text(vg, title, 23.6f, 50.6f, 2.6f, "FAX", phone ? FAX_INK : nvgRGB(255, 255, 255), NVG_ALIGN_CENTER, 0.4f);
 		text(vg, title, 38.6f, 50.6f, 2.6f, "PHONE", phone ? nvgRGB(255, 255, 255) : FAX_INK, NVG_ALIGN_CENTER, 0.4f);
 
@@ -298,10 +300,25 @@ struct FaxKnobSmall : kit::Knob {
 };
 
 struct LineSwitch : SvgSwitch {
+	int shown = -1;
+
 	LineSwitch() {
 		shadow->opacity = 0.f;
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/fax-switch-0.svg")));
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/fax-switch-1.svg")));
+	}
+
+	// Light the key of the line that is playing: a LINE gate flips it without moving the switch.
+	void step() override {
+		SvgSwitch::step();
+		FaxModule* m = dynamic_cast<FaxModule*>(module);
+		if (!m) return;
+		int f = m->phoneShown.load(std::memory_order_relaxed) ? 1 : 0;
+		if (f != shown) {
+			shown = f;
+			sw->setSvg(frames[f]);
+			fb->setDirty();
+		}
 	}
 };
 
