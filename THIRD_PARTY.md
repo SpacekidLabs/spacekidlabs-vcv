@@ -1,0 +1,9 @@
+# Third-party material
+
+| What | Where | License |
+|---|---|---|
+| Space Grotesk 700 (latin subset), by Florian Karsten | `res/fonts/space-grotesk-latin-700-normal.ttf` | SIL Open Font License 1.1 |
+| JetBrains Mono 500 (latin subset), by JetBrains | `res/fonts/jetbrains-mono-latin-500-normal.ttf` | SIL Open Font License 1.1 |
+| VCV Rack SDK (pffft inside Rack) | linked at build time | GPL-3.0-or-later |
+
+The OFL text: https://openfontlicense.org/open-font-license-official-text/

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7.6mm" height="7.6mm" viewBox="0 0 7.6 7.6">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#4a4a4a"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0.25" y1="0.1" x2="0.75" y2="0.95">
+      <stop offset="0" stop-color="#9a2a20"/><stop offset="1" stop-color="#4a0f0b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="3.8" cy="3.8" r="3.8" fill="url(#ring)"/>
+  <circle cx="3.8" cy="3.8" r="3.192" fill="#111"/>
+  <circle cx="3.8" cy="3.8" r="2.964" fill="url(#dome)"/>
+</svg>
