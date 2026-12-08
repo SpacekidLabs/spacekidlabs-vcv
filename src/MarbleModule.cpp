@@ -99,6 +99,8 @@ struct Marble : Module {
 	}
 
 	void process(const ProcessArgs& args) override {
+		// Once per sample, not per marble: ticked inside the loop it only ever fired on marble B's turn.
+		bool lightsDue = lightDivider.process();
 		for (int i = 0; i < MARBLES; i++) {
 			if (trigIn[i].process(inputs[TRIG_A_INPUT + 3 * i].getVoltage(), 0.1f, 1.f)) {
 				if (lastTrig[i] >= 0.0) {
@@ -117,7 +119,7 @@ struct Marble : Module {
 			bool led = ledPulse[i].process(args.sampleTime);
 			outputs[TRIG_A_OUTPUT + 2 * i].setVoltage(high ? 10.f : 0.f);
 			outputs[VEL_A_OUTPUT + 2 * i].setVoltage(marbles[i].level * 10.f);
-			if (lightDivider.process()) {
+			if (lightsDue) {
 				float dt = args.sampleTime * lightDivider.getDivision();
 				lights[BUTTON_A_LIGHT + i].setBrightnessSmooth(marbles[i].active ? 1.f : 0.f, dt, 30.f);
 				lights[TRIG_A_LIGHT + 2 * i].setBrightnessSmooth(led ? 1.f : 0.f, dt, 30.f);
