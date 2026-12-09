@@ -20,8 +20,7 @@
       "tags": [
         "Distortion",
         "Effect",
-        "Polyphonic",
-        "Stereo"
+        "Polyphonic"
       ]
     },
     {
@@ -29,7 +28,7 @@
       "name": "MARBLE",
       "description": "Two dropped marbles: every trigger starts a run of hits that gets faster and softer as the marble settles. Trigger and velocity out, optional sync to the incoming triggers",
       "tags": [
-        "Clock modifier",
+        "Clock modulator",
         "Sequencer",
         "Dual"
       ]
