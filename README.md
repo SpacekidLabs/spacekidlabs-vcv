@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX** and **MARBLE**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE** and **GENDY**.
 
 ## FAX
 
@@ -47,3 +47,22 @@ Panel text is drawn in code from `res/fonts`. The SpaceKidLabs lockup is `res/sp
 ## License
 
 GPL-3.0-or-later (full text in [LICENSE](LICENSE)). Third-party material: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## GENDY
+
+Dynamic stochastic synthesis after Xenakis, as a 16HP oscillator: a waveform of breakpoints whose heights and
+durations walk at random, cycle after cycle. The sound is a C++ port of the [GENDY](https://github.com/SpacekidLabs/gendy)
+plugin's engine (one oscillator, no Interact), checked bit for bit against it ([tests/README.md](tests/README.md)).
+
+![GENDY in VCV Rack](docs/gendy-rack.png)
+
+- **Screen**: the first channel's breakpoints, the one being read in coral, the walk and barrier top left, the point count, evolving or frozen.
+- **Mutation**: Time (how far durations walk), Amp (how far heights walk). **Wave**: Points (3–24), Evol (how fast it walks). Each has a CV jack right under it.
+- **Sound**: Pitch (±4 octaves around C4), FM trimpot, Freeze (latches), Reset (start over from the shape), ATK / REL (an envelope on both outs, opened by GATE).
+- **Jacks**: V/Oct (sets the channel count, poly up to 16), FM (exponential, through the trimpot), Gate (with nothing patched the envelope stays open),
+  Freeze gate (frozen while high, with the button), Reset trigger, Time/Amp/Evol CV (10 V = full), Points CV (10 V = +21), Out L / Out R.
+  Out L alone is mono; with R patched, channels spread across the field by Width (one channel stays in the middle). About ±5 V, soft ceiling at 6 V.
+- **Right-click menu**: Walk (uniform, gaussian, cauchy, logistic, hénon), Barrier (reflect, wrap, fold), Shape (sine, triangle, saw, pulse,
+  random, noise; a new shape restarts the wave), Even evolution across pitch, Curve, Smooth, Range, Tone, Width, Seed, Output. All saved with the patch.
+
+`scripts/make_gendy_svgs.py` draws GENDY's panel, knobs and buttons.

@@ -1,0 +1,8 @@
+[package]
+name = "gendy-ref"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+gendy-dsp = { path = "../../../gendy/crates/gendy-dsp" }
+[profile.release]
+debug = false

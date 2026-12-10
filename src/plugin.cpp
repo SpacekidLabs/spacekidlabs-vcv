@@ -6,4 +6,5 @@ void init(Plugin* p) {
 	pluginInstance = p;
 	p->addModel(modelFax);
 	p->addModel(modelMarble);
+	p->addModel(modelGendy);
 }
