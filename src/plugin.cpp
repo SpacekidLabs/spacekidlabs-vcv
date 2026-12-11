@@ -7,4 +7,5 @@ void init(Plugin* p) {
 	p->addModel(modelFax);
 	p->addModel(modelMarble);
 	p->addModel(modelGendy);
+	p->addModel(modelAlias);
 }

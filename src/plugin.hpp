@@ -7,3 +7,4 @@ extern Plugin* pluginInstance;
 extern Model* modelFax;
 extern Model* modelMarble;
 extern Model* modelGendy;
+extern Model* modelAlias;

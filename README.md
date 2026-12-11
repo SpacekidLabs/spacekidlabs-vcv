@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE** and **GENDY**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY** and **ALIAS**.
 
 ## FAX
 
@@ -66,3 +66,20 @@ plugin's engine (one oscillator, no Interact), checked bit for bit against it ([
   random, noise; a new shape restarts the wave), Even evolution across pitch, Curve, Smooth, Range, Tone, Width, Seed, Output. All saved with the patch.
 
 `scripts/make_gendy_svgs.py` draws GENDY's panel, knobs and buttons.
+
+## ALIAS
+
+A saw whose harmonics fold back at a virtual sample rate you move, as a 12HP poly oscillator: harmonic k·f lands at
+k·f folded into 0…rate/2, like aliasing in a sample-rate reducer but without the steps, so it sweeps smoothly. The
+sound is a C++ port of the [ALIAS](https://github.com/SpacekidLabs/alias) plugin's oscillator; its envelopes, LFO,
+filter and voices are left out, to be patched.
+
+![ALIAS in VCV Rack](docs/alias-rack.png)
+
+- **Screen**: the folded spectrum of the first channel, as in the plugin. 0 Hz on the left wall, rate/2 on the right, a bar per harmonic as tall as it is loud. Red bars landed straight, blue ones bounced back off a wall.
+- **RATE** and **TRACK / FIXED**: Tracked sets the rate as a ratio of the note (1.05–40×, the same colour on every key); Fixed sets it in Hz (100 Hz–20 kHz, every note folds differently).
+- **TILT** (bright to dark), **SPREAD** (harmonics across the stereo field), **FM** (exponential, from the FM jack), **RATE CV** (trimpot, 1 V/oct at 100 %).
+- **Jacks**: V/OCT (sets the channel count, poly up to 16), FM, RATE, TILT, SPREAD CV, GATE with **ATK / REL** (an envelope on both outs; unpatched, it stays open), Out L / Out R. Out L alone is mono. About ±5 V a voice, clean up to 6 V, soft ceiling at 10 V.
+- **Right-click menu**: Tune (±24 semitones), Output (−24 to +12 dB).
+
+`scripts/make_alias_svgs.py` draws ALIAS's panel, switch and knob parts; `tests/alias_check.cpp` checks the oscillator.
