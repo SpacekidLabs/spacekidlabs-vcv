@@ -8,3 +8,4 @@ extern Model* modelFax;
 extern Model* modelMarble;
 extern Model* modelGendy;
 extern Model* modelAlias;
+extern Model* modelPvSynth;

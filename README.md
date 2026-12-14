@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY** and **ALIAS**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS** and **PV SYNTH**.
 
 ## FAX
 
@@ -83,3 +83,21 @@ filter and voices are left out, to be patched.
 - **Right-click menu**: Tune (±24 semitones), Output (−24 to +12 dB).
 
 `scripts/make_alias_svgs.py` draws ALIAS's panel, switch and knob parts; `tests/alias_check.cpp` checks the oscillator.
+
+## PV SYNTH
+
+A WAV played through a phase vocoder, as a 20HP poly voice: stretch it, freeze it, scrub it and play it in tune on
+any note, with the formants kept or moved and a morph into a second sample. The engine is a C++ port of the
+[PV Synth](https://github.com/SpacekidLabs/PV_SYNTH) plugin's (analysis, playheads, onset re-alignment, noise and smear,
+pitch shift, formant correction, morph, unison); its gesture, drone and mono/glide modes, MTS-ESP and velocity are left out.
+
+![PV SYNTH in VCV Rack](docs/pv-synth-rack.png)
+
+- **Sample**: drop a WAV on the module or load one from the right-click menu. The screen shows the sample, its name, the playheads and two loop markers to drag. No sounds come with it.
+- **POSITION** (where playheads start; moves them live, scrubs at SPEED 0), **SPEED** (−4 to 4×, below 0 = backwards), **SMEAR** (random phase, clear to a wash), **FORMANT** (±24 st; 0 keeps the sample's colour on every note), **MORPH** (into sample B). A CV jack under each.
+- Trimpots: **TRANS** (keeps attacks sharp), **NOISE**, **SPREAD** (each channel starts elsewhere and drifts), **ATK / REL**.
+- **FREEZE** and **PING-PONG** buttons; FREEZE also as a gate jack.
+- **Jacks**: V/OCT (sets the channel count, poly up to 16; 0 V = the root note), GATE (restarts at POSITION and opens ATK/REL; unpatched, it stays open), FREEZE, RESET (every playhead back to POSITION), Out L / Out R. Out L alone is mono.
+- **Right-click menu**: load / remove sample B and its pitch, loop mode (loop, ping-pong, one shot), gate restart, FFT size (2048 or 4096), morph mode (blend or colour), root note, fine tune, unison (copies, detune, width), Output. Both samples are saved in the patch.
+
+`scripts/make_pvsynth_svgs.py` draws its panel and buttons; `tests/pvsynth_check.cpp` and `tests/pvsynth_module_check.cpp` check the engine and the module.

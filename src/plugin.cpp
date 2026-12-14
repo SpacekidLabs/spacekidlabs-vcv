@@ -8,4 +8,5 @@ void init(Plugin* p) {
 	p->addModel(modelMarble);
 	p->addModel(modelGendy);
 	p->addModel(modelAlias);
+	p->addModel(modelPvSynth);
 }

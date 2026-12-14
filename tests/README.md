@@ -23,3 +23,27 @@ cargo build --release --manifest-path tests/gendy-ref/Cargo.toml
 clang++ -std=c++11 -O3 -funsafe-math-optimizations -fno-unsafe-math-optimizations -ffp-contract=off -Isrc tests/gendy_match.cpp -o build/gendy_match
 for v in $(seq 0 13); do cmp <(tests/gendy-ref/target/release/gendy-ref $v) <(build/gendy_match $v) && echo "$v same"; done
 ```
+
+# PV SYNTH checks
+
+`src/PvSynth.hpp` is a port of [PV Synth](https://github.com/SpacekidLabs/PV_SYNTH)'s phase vocoder
+(`src/analysis.rs`, `engine.rs`, `stft.rs`, `loader.rs`). It can't match bit for bit: the FFT differs
+(pffft here, realfft there). `tests/pvsynth_check.cpp` runs the plugin's own engine tests (level and
+pitch at speed 1 and 0.25, freeze, a fifth up frozen at 4096, full smear, formants, morph 0 / 0.5 / 1,
+one shot, ping-pong, no click on a restart) and one number taken from the plugin's engine: a 440 Hz
+sine an octave up while it plays gives 873.78 Hz at 0.6512 of the level there, and 873.5 / 0.6512 here.
+`tests/pvsynth_module_check.cpp` runs the module itself without Rack's window: loading through the
+worker thread, the hand-off to the audio thread, ungated drone, a gated 3-note chord and its release,
+freeze + smear + formant, RESET, morph into B, swapping A while it plays, and CPU for 16 voices.
+
+```bash
+clang++ -std=c++11 -O2 -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/pvsynth_check.cpp \
+  -L../Rack-SDK -lRack -o build/pvsynth_check
+DYLD_LIBRARY_PATH=../Rack-SDK build/pvsynth_check build
+clang++ -std=c++11 -O3 -funsafe-math-optimizations -Wno-deprecated-declarations -I../Rack-SDK/include \
+  -I../Rack-SDK/dep/include -Isrc tests/pvsynth_module_check.cpp -L../Rack-SDK -lRack -o build/pvsynth_module_check
+DYLD_LIBRARY_PATH=../Rack-SDK build/pvsynth_module_check a.wav b.wav build/pvsynth_module.wav
+```
+
+2026-12-11: all ok. CPU, 16 voices at 48 kHz on this Mac (M-series): 6 % of a core, 10 % with Morph,
+24 % / 42 % with Unison 4.
