@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS** and **PV SYNTH**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH** and **ODD DIODE**.
 
 ## FAX
 
@@ -101,3 +101,18 @@ pitch shift, formant correction, morph, unison); its gesture, drone and mono/gli
 - **Right-click menu**: load / remove sample B and its pitch, loop mode (loop, ping-pong, one shot), gate restart, FFT size (2048 or 4096), morph mode (blend or colour), root note, fine tune, unison (copies, detune, width), Output. Both samples are saved in the patch.
 
 `scripts/make_pvsynth_svgs.py` draws its panel and buttons; `tests/pvsynth_check.cpp` and `tests/pvsynth_module_check.cpp` check the engine and the module.
+
+## ODD DIODE
+
+A fuzz from a diode pair with a different diode on each side of the wave, next to odd harmonics, as a 10HP
+stereo poly effect. The engine is a C++ port of the [ODD DIODE](https://github.com/SpacekidLabs/odd-diode)
+plugin's, with its auto-gain; the plugin's harmonic levels and harmonics drive stay at their defaults.
+
+![ODD DIODE in VCV Rack](docs/odd-diode-rack.png)
+
+- **Screen**: a slow sine through the real circuit at ten input levels. The top half (the up diode) in lavender, the bottom half (the down diode) in cream, so a lopsided pair shows two shapes.
+- **Diodes** (up · down): Silicon · silicon, Germanium · LED, Germanium · germanium.
+- **DRIVE** (0–36 dB), **BIAS** (pushes the wave toward one diode), **CAP** (both sides, 1–150 nF), **ODD** (blend from the diodes to the odd harmonics), **TONE** (800 Hz–20 kHz), **MIX**.
+- Auto-gain is always on: DRIVE, the pair, BIAS, CAP and ODD keep about the same loudness.
+- **Jacks**: CV for DRIVE (3.6 dB a volt), BIAS (20 % a volt), ODD and MIX (10 % a volt); In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
+- **Right-click menu**: Quality, Low (4x oversampling, lighter) or High (8x, less aliasing).
