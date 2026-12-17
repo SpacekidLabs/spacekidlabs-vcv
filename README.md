@@ -7,7 +7,7 @@ VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: *
 Sends your sound down a fax or phone line as a 1-bit picture and plays back what prints. A C++ port of the
 FAX plugin's engine (0.0.2), in a 12HP panel in the plugin's own look.
 
-![FAX in VCV Rack](docs/fax-rack.png)
+<img src="docs/fax-rack.png" alt="FAX in VCV Rack" width="180" height="380">
 
 - **Paper**: the left line of the first channel, printing as it plays (newest line at the print head).
 - **FAX / PHONE**: a wide fax line, or the sound squeezed through an 8 kHz phone line first. The LINE gate flips it.
@@ -24,7 +24,7 @@ Two dropped marbles, made for Rack (no plugin version). A trigger or the DROP bu
 bounces: a run of hits that gets faster and softer as it settles. Each gap is BOUNCE times the last one, and
 each hit is softer by √BOUNCE.
 
-![MARBLE in VCV Rack](docs/marble-rack.png)
+<img src="docs/marble-rack.png" alt="MARBLE in VCV Rack" width="150" height="380">
 
 - **BOUNCE**: how fast the gaps shrink (0.45× to 0.95× the last gap). **DROP**: the drop height, the time to the first hit (15 ms to 2 s), so how long the whole run lasts. Both have a CV input (10 V = a full turn).
 - **TRIG** in drops the marble; a trigger while it still bounces picks it up and drops it again. The knobs are read at the drop.
@@ -54,7 +54,7 @@ Dynamic stochastic synthesis after Xenakis, as a 16HP oscillator: a waveform of 
 durations walk at random, cycle after cycle. The sound is a C++ port of the [GENDY](https://github.com/SpacekidLabs/gendy)
 plugin's engine (one oscillator, no Interact), checked bit for bit against it ([tests/README.md](tests/README.md)).
 
-![GENDY in VCV Rack](docs/gendy-rack.png)
+<img src="docs/gendy-rack.png" alt="GENDY in VCV Rack" width="240" height="380">
 
 - **Screen**: the first channel's breakpoints, the one being read in coral, the walk and barrier top left, the point count, evolving or frozen.
 - **Mutation**: Time (how far durations walk), Amp (how far heights walk). **Wave**: Points (3–24), Evol (how fast it walks). Each has a CV jack right under it.
@@ -74,7 +74,7 @@ k·f folded into 0…rate/2, like aliasing in a sample-rate reducer but without 
 sound is a C++ port of the [ALIAS](https://github.com/SpacekidLabs/alias) plugin's oscillator; its envelopes, LFO,
 filter and voices are left out, to be patched.
 
-![ALIAS in VCV Rack](docs/alias-rack.png)
+<img src="docs/alias-rack.png" alt="ALIAS in VCV Rack" width="180" height="380">
 
 - **Screen**: the folded spectrum of the first channel, as in the plugin. 0 Hz on the left wall, rate/2 on the right, a bar per harmonic as tall as it is loud. Red bars landed straight, blue ones bounced back off a wall.
 - **RATE** and **TRACK / FIXED**: Tracked sets the rate as a ratio of the note (1.05–40×, the same colour on every key); Fixed sets it in Hz (100 Hz–20 kHz, every note folds differently).
@@ -91,7 +91,7 @@ any note, with the formants kept or moved and a morph into a second sample. The 
 [PV Synth](https://github.com/SpacekidLabs/PV_SYNTH) plugin's (analysis, playheads, onset re-alignment, noise and smear,
 pitch shift, formant correction, morph, unison); its gesture, drone and mono/glide modes, MTS-ESP and velocity are left out.
 
-![PV SYNTH in VCV Rack](docs/pv-synth-rack.png)
+<img src="docs/pv-synth-rack.png" alt="PV SYNTH in VCV Rack" width="300" height="380">
 
 - **Sample**: drop a WAV on the module or load one from the right-click menu. The screen shows the sample, its name, the playheads and two loop markers to drag. No sounds come with it.
 - **POSITION** (where playheads start; moves them live, scrubs at SPEED 0), **SPEED** (−4 to 4×, below 0 = backwards), **SMEAR** (random phase, clear to a wash), **FORMANT** (±24 st; 0 keeps the sample's colour on every note), **MORPH** (into sample B). A CV jack under each.
@@ -108,7 +108,7 @@ A fuzz from a diode pair with a different diode on each side of the wave, next t
 stereo poly effect. The engine is a C++ port of the [ODD DIODE](https://github.com/SpacekidLabs/odd-diode)
 plugin's, with its auto-gain; the plugin's harmonic levels and harmonics drive stay at their defaults.
 
-![ODD DIODE in VCV Rack](docs/odd-diode-rack.png)
+<img src="docs/odd-diode-rack.png" alt="ODD DIODE in VCV Rack" width="150" height="380">
 
 - **Screen**: a slow sine through the real circuit at ten input levels. The top half (the up diode) in lavender, the bottom half (the down diode) in cream, so a lopsided pair shows two shapes.
 - **Diodes** (up · down): Silicon · silicon, Germanium · LED, Germanium · germanium.
