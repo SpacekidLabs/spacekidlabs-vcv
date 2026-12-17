@@ -9,4 +9,5 @@ void init(Plugin* p) {
 	p->addModel(modelGendy);
 	p->addModel(modelAlias);
 	p->addModel(modelPvSynth);
+	p->addModel(modelOddDiode);
 }

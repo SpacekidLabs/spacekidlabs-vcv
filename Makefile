@@ -12,3 +12,5 @@ include $(RACK_DIR)/plugin.mk
 
 # Rack builds with -funsafe-math-optimizations; GENDY's chaotic walks drift from the plugin's with it.
 build/src/GendyModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
+# ODD DIODE is checked sample for sample against the plugin's Rust engine.
+build/src/OddDiodeModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
