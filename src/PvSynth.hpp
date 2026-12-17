@@ -96,7 +96,11 @@ struct Fft {
 			in[2 * k] = re[k];
 			in[2 * k + 1] = im[k];
 		}
-		fft.irfft(in.p, time);
+		// pffft needs 16-byte aligned input and output. On Intel (SSE) an unaligned `time` crashes
+		// (Apple Silicon's NEON doesn't mind), and callers pass plain float arrays inside structs,
+		// so the result goes to our own aligned buffer first (spacekidlabs-vcv#1, #2).
+		fft.irfft(in.p, out.p);
+		std::memcpy(time, out.p, sizeof(float) * n);
 	}
 };
 
