@@ -10,4 +10,5 @@ void init(Plugin* p) {
 	p->addModel(modelAlias);
 	p->addModel(modelPvSynth);
 	p->addModel(modelOddDiode);
+	p->addModel(modelPhaser);
 }

@@ -10,3 +10,4 @@ extern Model* modelGendy;
 extern Model* modelAlias;
 extern Model* modelPvSynth;
 extern Model* modelOddDiode;
+extern Model* modelPhaser;

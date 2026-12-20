@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH** and **ODD DIODE**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE** and **PHASER**.
 
 ## FAX
 
@@ -116,3 +116,19 @@ plugin's, with its auto-gain; the plugin's harmonic levels and harmonics drive s
 - Auto-gain is always on: DRIVE, the pair, BIAS, CAP and ODD keep about the same loudness.
 - **Jacks**: CV for DRIVE (3.6 dB a volt), BIAS (20 % a volt), ODD and MIX (10 % a volt); In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
 - **Right-click menu**: Quality, Low (4x oversampling, lighter) or High (8x, less aliasing).
+
+## PHASER
+
+The SpaceKidLabs phaser as a 10HP stereo poly effect: a chain of allpass stages that each drift a
+little on their own, with feedback that stays in tune all the way up. The engine is a C++ port of the
+[PHASER](https://github.com/SpacekidLabs/phaser) plugin's, the same sound sample for sample.
+
+<img src="docs/phaser-rack.png" alt="PHASER in VCV Rack" width="150" height="380">
+
+- **Screen**: a live notch map of the last 2.5 seconds. Time runs across, frequency goes up, and the notches are the dark bands. A cream line follows the middle of the sweep.
+- **Stages**: 4, 8 or 12, or **DUAL** (two chains of 8, the second 2.3 times higher).
+- **RATE** (0.02–5 Hz), **DEPTH** (how far the sweep goes), **CENTRE** (the middle of the sweep), **FEEDBK** (sharper peaks between the notches), **DRIFT** (how far each stage wanders), **MIX**.
+- **CLOCK**: one pulse a beat locks the sweep to it. While it's patched, RATE picks how long one sweep takes, from 1/4 triplet to 4 bars (2 bars at the default).
+- **Jacks**: CV for RATE (10 % a volt), CENTRE (V/OCT) and FEEDBK (9 % a volt), CLOCK; In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
+- A safety limit keeps the outputs within ±10 V: with Dual or high feedback the lows under the sweep can add up far past that. Below 10 V it does nothing.
+- **Right-click menu**: Motion (Sweep, or Hits: the notches jump up on loud hits and glide back down), the Iron, Round and Dark Top switches, and sliders for Cross, Space, Orbit, Level, and the Hits sensitivity and glide.
