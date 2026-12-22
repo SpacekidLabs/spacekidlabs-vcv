@@ -1,5 +1,5 @@
 // MARBLE for VCV Rack: two marbles. A trigger (or the button) drops one, and it bounces:
-// a run of hits that gets faster and softer as it settles. Decisions: spacekidlabs-rack#35.
+// a run of hits that gets faster and softer as it settles.
 // Panel: scripts/make_marble_svgs.py.
 // Engine: src/Marble.hpp, checked by tests/marble_check.cpp.
 #include "plugin.hpp"

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Draws res/PVSYNTH.svg (20HP, the family's bright look, scripts/kit.py), its colour-cap knobs
 and its buttons. No text: labels and the screen are drawn in code (src/PvSynthModule.cpp).
-Layout: NAPKIN sketch "PV SYNTH" v1 (picked 2026-12-11), look 1 Bright · cream from
-docs/mockups/pvsynth-looks.html. Knob caps in PV Synth's own Device-look colours.
+Knob caps in PV Synth's own Device-look colours.
 Positions here must match src/PvSynthModule.cpp. Run from the repo root: python3 scripts/make_pvsynth_svgs.py"""
 import sys
 from pathlib import Path

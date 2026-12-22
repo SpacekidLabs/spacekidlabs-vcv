@@ -1,5 +1,5 @@
 """The SpaceKidLabs Rack family kit: the parts every module's panel script uses, so all modules
-look like one company. Two looks: "dark" (MARBLE) and "bright" (FAX). Picked 2026-12-08:
+look like one company. Two looks: "dark" (MARBLE) and "bright" (FAX):
   dark knob = B "Soft", bright knob = A "Skirt" (colour caps), bright face = cream,
   title centred with a what-it-is line under it, lockup bottom left beside the outputs,
   a box per output jack (opposite colour to the face), black-nut jacks, flat black screens.

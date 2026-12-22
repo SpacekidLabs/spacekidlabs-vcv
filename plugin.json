@@ -1,7 +1,7 @@
 {
   "slug": "SpaceKidLabs",
   "name": "SpaceKidLabs",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "license": "GPL-3.0-or-later",
   "brand": "SpaceKidLabs",
   "author": "SpaceKidLabs",
@@ -95,6 +95,15 @@
         "Effect",
         "Polyphonic",
         "Stereo"
+      ]
+    },
+    {
+      "slug": "COIL",
+      "name": "COIL",
+      "description": "Twisted harmonics: harmonic n turned by −τ·log n, so moving the twist makes the harmonics chirp apart; Spin, Bright, Stretch, Ripple and three series",
+      "tags": [
+        "Oscillator",
+        "Polyphonic"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draws res/ALIAS.svg (12HP, the family's bright look, scripts/kit.py, layout B "Grid" from
-docs/mockups/alias-layouts.html), its knobs in the ALIAS plugin's Riso red and blue, and the
+"""Draws res/ALIAS.svg (12HP, the family's bright look, scripts/kit.py, a grid),
+its knobs in the ALIAS plugin's Riso red and blue, and the
 Track/Fixed switch. No text: labels and the screen are drawn in code (src/AliasModule.cpp).
 Positions here must match src/AliasModule.cpp. Run from the repo root: python3 scripts/make_alias_svgs.py"""
 import sys

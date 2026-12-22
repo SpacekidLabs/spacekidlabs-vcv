@@ -1,6 +1,6 @@
 // MARBLE engine checks (no Rack needed):
 //   c++ -std=c++11 -O2 -I src tests/marble_check.cpp -o /tmp/marble_check && /tmp/marble_check
-// 1. A free run matches the GRAVITY ear test's maths (render2.py gravity(): first gap 0.33 beat
+// 1. A free run matches the bounce maths (first gap 0.33 beat
 //    at 124 BPM, each gap x Bounce).
 // 2. Levels fall by sqrt(Bounce) per hit; the run stops at MIN_GAP / MIN_LEVEL.
 // 3. A synced run lands on the grid, never twice on one step, and stays in time order.

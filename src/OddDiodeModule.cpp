@@ -1,9 +1,7 @@
-// ODD DIODE for VCV Rack: the signature fuzz, one of the ten signature effect modules (10HP,
-// SigKit.hpp). The plugin's engine (src/OddDiode.hpp): a diode pair with a different diode per side
-// of the wave, next to odd Chebyshev harmonics. Panel: NAPKIN "SIGNATURE FX RACK · mockups"
-// (Colour face, 10HP), lavender.
+// ODD DIODE for VCV Rack: the SpaceKidLabs fuzz (10HP, SigKit.hpp). The plugin's engine (src/OddDiode.hpp): a diode pair with a different diode per side
+// of the wave, next to odd Chebyshev harmonics. Panel: lavender.
 //
-// Controls (the mockup): diode pair SI·SI / GE·LED / GE·GE; DRIVE, BIAS; CAP (both sides),
+// Controls: diode pair SI·SI / GE·LED / GE·GE; DRIVE, BIAS; CAP (both sides),
 // ODD (blend from the diodes to the harmonics), TONE, MIX. The plugin's harmonic levels,
 // harmonics drive and Output stay at its defaults. Quality (4x / 8x) is in the right-click menu.
 // Auto-gain as in the plugin 0.0.3 (OddDiodeAutogain.hpp): always on, from the knobs + CV, so

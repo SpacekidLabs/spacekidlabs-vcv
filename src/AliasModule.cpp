@@ -1,6 +1,5 @@
 // ALIAS for VCV Rack: a saw whose harmonics fold back at a moving virtual sample rate, as a raw
-// poly oscillator. Panel: layout B "Grid" (docs/mockups/alias-layouts.html), the family's bright
-// look. Sound: src/Alias.hpp, the ALIAS plugin's oscillator.
+// poly oscillator. Panel: a grid in the family's bright look. Sound: src/Alias.hpp, the ALIAS plugin's oscillator.
 // GATE + ATK/REL (2026-12-09): a built-in attack/release envelope on both outs, per channel.
 // With GATE unpatched the envelope stays open, so older patches drone as before.
 #include "plugin.hpp"
@@ -95,7 +94,7 @@ struct Alias : Module {
 		configParam(RATE_CV_PARAM, -1.f, 1.f, 1.f, "Rate CV amount (1 V/oct at 100 %)", "%", 0.f, 100.f);
 		configParam(TUNE_PARAM, -24.f, 24.f, 0.f, "Tune", " semitones");
 		configParam(OUTPUT_PARAM, -24.f, 12.f, 0.f, "Output", " dB");
-		// 1 ms - 2 s and 5 ms - 5 s, exponential, as on TOYBOX
+		// 1 ms - 2 s and 5 ms - 5 s, exponential
 		configParam(ATTACK_PARAM, 0.f, 1.f, std::log(2.f) / std::log(2000.f), "Attack", " ms", 2000.f, 1.f);
 		configParam(RELEASE_PARAM, 0.f, 1.f, std::log(300.f / 5.f) / std::log(1000.f), "Release", " ms", 1000.f, 5.f);
 		paramQuantities[TUNE_PARAM]->randomizeEnabled = false;
@@ -231,7 +230,7 @@ struct AliasLabels : Widget {
 	}
 };
 
-// The folded spectrum (as in the plugin since 2026-12-11, round 2 V2): 0 Hz on the left wall,
+// The folded spectrum (as in the plugin): 0 Hz on the left wall,
 // rate/2 on the right, one bar per harmonic where k·f folds to, as tall as it is loud. Red bars
 // landed straight, blue ones bounced back off a wall an odd number of times.
 struct AliasScreen : Widget {

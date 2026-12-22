@@ -12,4 +12,5 @@ void init(Plugin* p) {
 	p->addModel(modelOddDiode);
 	p->addModel(modelPhaser);
 	p->addModel(modelAliasFilter);
+	p->addModel(modelCoil);
 }

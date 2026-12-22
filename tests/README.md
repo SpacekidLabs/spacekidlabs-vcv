@@ -2,8 +2,8 @@
 
 ## MARBLE checks
 
-`src/Marble.hpp` has no plugin to match: MARBLE was picked from the GRAVITY ear test. `tests/marble_check.cpp` checks that a free run
-follows that test's maths (first gap, gaps × Bounce), that levels fall by √Bounce, that a synced run
+`src/Marble.hpp` has no plugin to match: `tests/marble_check.cpp` checks that a free run
+follows the bounce maths (first gap, gaps × Bounce), that levels fall by √Bounce, that a synced run
 lands on the grid once per step, and that stepping at 48 kHz fires every planned hit on time.
 
 ```bash
@@ -47,3 +47,15 @@ DYLD_LIBRARY_PATH=../Rack-SDK build/pvsynth_module_check a.wav b.wav build/pvsyn
 
 2026-12-11: all ok. CPU, 16 voices at 48 kHz on this Mac (M-series): 6 % of a core, 10 % with Morph,
 24 % / 42 % with Unison 4.
+
+# COIL checks
+
+`tests/coil_check.cpp` checks the oscillator (`src/Coil.hpp`): the harmonic series, a moving twist without
+clicks, Spin, Stretch, the three series. `tests/coil_module_check.cpp` runs the module itself: level, the 8 V
+ceiling, the gate and resting channels, mono V/OCT under a poly gate, NaN on every jack, CPU.
+
+```bash
+clang++ -std=c++11 -O3 -funsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/coil_check.cpp -o build/coil_check && build/coil_check
+clang++ -std=c++11 -O3 -funsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/coil_module_check.cpp -L../Rack-SDK -lRack -o build/coil_module_check
+DYLD_LIBRARY_PATH=../Rack-SDK build/coil_module_check
+```

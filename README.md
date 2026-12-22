@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER** and **ALIAS FILTER**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER**, **ALIAS FILTER** and **COIL**.
 
 ## FAX
 
@@ -148,3 +148,22 @@ bitcrusher leaves. The engine is a C++ port of the
 - **FM** (two-way, 0 in the middle, 1 octave a volt at 100 %), **RESO** (what touches the ceiling rings), **WIDE** (left ceiling down, right up), **MIX**.
 - **Jacks**: CV for FLOOR and RESO (10 % a volt), V/OCT and FM for the ceiling; In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
 - The outputs stay within ±10 V. Same delay as the plugin: 512 samples at 48 kHz, about 11 ms.
+
+## COIL
+
+A raw 14HP poly oscillator made of up to 128 harmonics, where the phase of each one is turned by how high it is.
+Holding the twist still barely changes the sound; while it moves, the harmonics chirp apart and snap back. The
+oscillator is a C++ port of the [COIL](https://github.com/SpacekidLabs/coil) plugin's.
+
+<img src="docs/coil-rack.png" alt="COIL in VCV Rack" width="210" height="380">
+
+- **Screen**: the first channel's harmonics 1 to 12 as strands, the fundamental in orange. They slide as the twist moves; the ones a series leaves out are dotted lines.
+- **TWIST** (0 to 200 rad): move it, or patch an envelope or LFO into its CV (10 rad a volt), to hear the chirp.
+- **SPIN** (±10 Hz, 1 Hz a volt): a steady twist, so held notes beat and ring inharmonic.
+- **BRIGHT**: up keeps the high harmonics loud. **STRETCH**: down for dull metal, up for bells. **RIPPLE**: formants across the harmonics. A CV jack under each.
+- **SERIES**: all harmonics, no thirds (every third one gone), or Möbius (only the square-free ones, some upside down).
+- **SPREAD**: the harmonics across the stereo field. **ATK / REL**: 1 ms to 2 s and 5 ms to 5 s.
+- **Jacks**: V/OCT and GATE (poly up to 16; GATE opens ATK/REL, unpatched it stays open), Out L / Out R. Out L alone is mono.
+- **Right-click menu**: Ripple density and sweep, Tune, Output.
+
+`scripts/make_coil_svgs.py` draws its panel, faders and switch; `tests/coil_check.cpp` and `tests/coil_module_check.cpp` check the engine and the module.

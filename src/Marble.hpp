@@ -2,7 +2,7 @@
 //
 // A drop plans its whole run at once (the knobs are read at the drop, so a run always settles
 // the way it started): the first hit comes one Drop gap after the drop, and every gap after
-// that is Bounce times the one before, like the GRAVITY ear test the module was picked from.
+// that is Bounce times the one before.
 // Each hit is softer by sqrt(Bounce): a bouncier marble keeps its energy longer. The run ends when the gaps get
 // shorter than MIN_GAP or the hits quieter than MIN_LEVEL.
 //

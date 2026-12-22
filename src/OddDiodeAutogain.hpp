@@ -1,6 +1,6 @@
 #pragma once
-// ODD DIODE's auto-gain, ported from the plugin (SpacekidLabs/odd-diode src/autogain.rs, as MULTI's
-// DIODE strip): a fixed gain from the knobs (never from the signal), so turning Drive, the diodes,
+// ODD DIODE's auto-gain, ported from the plugin (SpacekidLabs/odd-diode src/autogain.rs): a
+// fixed gain from the knobs (never from the signal), so turning Drive, the diodes,
 // Bias, the caps or Odd keeps about the loudness of the default sound. It scales the fuzzed sound
 // only, before Mix. Tables measured on the plugin's drum + chord clip; re-measure there
 // (cargo test --release --lib autogain_table -- --ignored --nocapture) and paste them in here.

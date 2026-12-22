@@ -1,10 +1,9 @@
 // PV SYNTH for VCV Rack: PV Synth's phase vocoder as a polyphonic sample voice.
-// Panel: NAPKIN sketch "PV SYNTH" v1 (20 HP, picked 2026-12-11), look 1 Bright · cream from
-// docs/mockups/pvsynth-looks.html. Knob caps and the screen follow the plugin's Device look.
+// Panel: 20 HP, the family's bright look. Knob caps and the screen follow the plugin's Device look.
 // Every Rack channel is one voice with its own playhead. GATE restarts it at POSITION and opens
 // the attack/release envelope (family recipe); unpatched, the voice runs all the time.
 // POSITION moves the playheads live, so at SPEED 0 it scrubs. Drop a WAV on the module to load it.
-// Sound: src/PvSynth.hpp, a port of ~/Documents/PVSYNTH's engine.
+// Sound: src/PvSynth.hpp, a port of PV Synth's engine.
 #include "plugin.hpp"
 #include "Kit.hpp"
 #include "PvSynth.hpp"

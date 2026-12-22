@@ -1,5 +1,5 @@
 #pragma once
-// PV SYNTH for VCV Rack: the sound side. A port of PV Synth's phase vocoder (~/Documents/PVSYNTH,
+// PV SYNTH for VCV Rack: the sound side. A port of PV Synth's phase vocoder (SpacekidLabs/pv-synth,
 // src/analysis.rs, src/engine.rs, src/stft.rs, src/loader.rs) to C++, with one voice per Rack
 // channel instead of a pool of MIDI notes. Left out: gesture paths, drone mode, mono/glide,
 // MTS-ESP, velocity, pitch detection (B moves by a set number of semitones instead).

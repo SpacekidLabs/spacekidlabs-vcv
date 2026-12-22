@@ -1,8 +1,7 @@
 #pragma once
-// The signature effects kit, the code side of scripts/sigkit.py: one effect per 10HP module, the
-// effect's colour as the face, black ink (NAPKIN "SIGNATURE FX RACK · mockups", 2026-12-17:
-// Colour face + 10HP + the real lockup in black). Positions are sig::fx10, the same numbers as
-// sigkit.py. Text: Archivo Expanded Bold (titles, labels) as in the plugins' own windows.
+// The effects kit: one effect per 10HP module, the
+// effect's colour as the face, black ink and the lockup in black. Positions are sig::fx10.
+// Text: Archivo Expanded Bold (titles, labels) as in the plugins' own windows.
 #include "plugin.hpp"
 #include "Kit.hpp"
 
@@ -20,7 +19,7 @@ inline Colour colour(unsigned face, unsigned deep, unsigned soft) { return {hex(
 static const char* FONT_WIDE = "res/fonts/archivo-expanded-bold.ttf";
 inline std::shared_ptr<window::Font> wide() { return APP->window->loadFont(asset::plugin(pluginInstance, FONT_WIDE)); }
 
-// Text on its baseline (the mockup's SVG text), size and spacing in mm.
+// Text on its baseline , size and spacing in mm.
 inline void text(NVGcontext* vg, std::shared_ptr<window::Font> f, float x, float y, float size, const char* s, NVGcolor c,
 	int align = NVG_ALIGN_CENTER, float spacing = 0.12f) {
 	nvgFontFaceId(vg, f->handle);

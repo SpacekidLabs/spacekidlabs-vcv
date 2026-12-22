@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.7.0
+
+New module: COIL, a poly oscillator whose harmonics chirp apart as you twist them.
+
+## 2.6.0
+
+New module: ALIAS FILTER, a digital ceiling you move.
+
+## 2.5.0
+
+New module: PHASER.
+
 ## 2.4.1
 
 PV SYNTH: fixed a crash on Intel Macs when loading a WAV, from the menu or by dropping one on the module.

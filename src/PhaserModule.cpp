@@ -1,8 +1,6 @@
-// PHASER for VCV Rack: the signature phaser, one of the ten signature effect modules (10HP,
-// SigKit.hpp). The plugin's engine (src/Phaser.hpp). Panel: NAPKIN "SIGNATURE FX RACK · mockups"
-// (Colour face, 10HP), lime, the colour PHASER got in MULTI.
+// PHASER for VCV Rack: the SpaceKidLabs phaser (10HP, SigKit.hpp). The plugin's engine (src/Phaser.hpp). Panel: lime.
 //
-// Controls (the mockup): 4 / 8 / 12 / DUAL (DUAL: two chains of 8); RATE, DEPTH; CENTRE, FEEDBK,
+// Controls: 4 / 8 / 12 / DUAL (DUAL: two chains of 8); RATE, DEPTH; CENTRE, FEEDBK,
 // DRIFT, MIX; CV RATE, CENTRE (V/OCT), FEEDBK, CLOCK. Opens like the plugin (Depth 76, Centre
 // 725 Hz, Feedback 60, Drift 50, Mix 50, Iron, Round and Dark Top on, Space and Orbit 50), running
 // Free at 0.2 Hz. With CLOCK patched (one pulse a beat) the sweep locks to it and RATE picks how
@@ -243,7 +241,7 @@ bool RateQuantity::clocked() {
 
 // ---------------------------------------------------------------- the screen
 
-// The picked mockup's notch map, live: time runs left to right (the last 2.5 s), frequency up
+// A live notch map: time runs left to right (the last 2.5 s), frequency up
 // (30 Hz .. 16 kHz, log), lit where the phaser passes and dark in its notches, as channel 1's left
 // side runs it. A cream line follows the sweep's middle.
 struct PhaserScreen : Widget {
