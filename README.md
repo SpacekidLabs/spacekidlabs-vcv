@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE** and **PHASER**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER** and **ALIAS FILTER**.
 
 ## FAX
 
@@ -132,3 +132,19 @@ little on their own, with feedback that stays in tune all the way up. The engine
 - **Jacks**: CV for RATE (10 % a volt), CENTRE (V/OCT) and FEEDBK (9 % a volt), CLOCK; In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
 - A safety limit keeps the outputs within ±10 V: with Dual or high feedback the lows under the sweep can add up far past that. Below 10 V it does nothing.
 - **Right-click menu**: Motion (Sweep, or Hits: the notches jump up on loud hits and glide back down), the Iron, Round and Dark Top switches, and sliders for Cross, Space, Orbit, Level, and the Hits sensitivity and glide.
+
+## ALIAS FILTER
+
+A digital ceiling you move, as a 10HP stereo poly effect. Highs above the ceiling are not cut: they
+fold back down below it, like a converter running too slow, but without the extra copies a
+bitcrusher leaves. The engine is a C++ port of the
+[ALIAS FILTER](https://github.com/SpacekidLabs/alias-filter) plugin's, the same sound sample for sample.
+
+<img src="docs/alias-filter-rack.png" alt="ALIAS FILTER in VCV Rack" width="150" height="380">
+
+- **Screen**: the spectrum with the ceiling as a blue wall and the floor as a red one. Folded partials show where they bounced to, with a grey mark where they came from.
+- **CEILING** (200 Hz–20 kHz, 2.4 kHz to start), the big blue knob.
+- **FLOOR**, the big red knob: all the way left is off. From there up it folds the lows up, sitting 6 down to 1 octave under the ceiling, so the two move together.
+- **FM** (two-way, 0 in the middle, 1 octave a volt at 100 %), **RESO** (what touches the ceiling rings), **WIDE** (left ceiling down, right up), **MIX**.
+- **Jacks**: CV for FLOOR and RESO (10 % a volt), V/OCT and FM for the ceiling; In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
+- The outputs stay within ±10 V. Same delay as the plugin: 512 samples at 48 kHz, about 11 ms.

@@ -14,3 +14,4 @@ include $(RACK_DIR)/plugin.mk
 build/src/GendyModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
 # ODD DIODE is checked sample for sample against the plugin's Rust engine.
 build/src/OddDiodeModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
+build/src/AliasFilterModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations

@@ -11,4 +11,5 @@ void init(Plugin* p) {
 	p->addModel(modelPvSynth);
 	p->addModel(modelOddDiode);
 	p->addModel(modelPhaser);
+	p->addModel(modelAliasFilter);
 }

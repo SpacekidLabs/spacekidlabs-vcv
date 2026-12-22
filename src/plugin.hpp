@@ -11,3 +11,4 @@ extern Model* modelAlias;
 extern Model* modelPvSynth;
 extern Model* modelOddDiode;
 extern Model* modelPhaser;
+extern Model* modelAliasFilter;
