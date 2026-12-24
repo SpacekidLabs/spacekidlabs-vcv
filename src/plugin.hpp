@@ -13,3 +13,4 @@ extern Model* modelOddDiode;
 extern Model* modelPhaser;
 extern Model* modelAliasFilter;
 extern Model* modelCoil;
+extern Model* modelWeirdFuzz;

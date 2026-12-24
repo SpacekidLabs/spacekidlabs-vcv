@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.0
+
+New module: WEIRD FUZZ, a fuzz that bends every cycle of the sound before it distorts it.
+
 ## 2.7.0
 
 New module: COIL, a poly oscillator whose harmonics chirp apart as you twist them.

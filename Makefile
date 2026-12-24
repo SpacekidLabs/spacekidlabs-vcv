@@ -15,3 +15,5 @@ build/src/GendyModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
 # ODD DIODE is checked sample for sample against the plugin's Rust engine.
 build/src/OddDiodeModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
 build/src/AliasFilterModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations
+# WEIRD FUZZ is checked sample for sample against the plugin's Rust engine (tests/README.md).
+build/src/WeirdFuzzModule.cpp.o: FLAGS += -fno-unsafe-math-optimizations

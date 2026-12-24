@@ -1,0 +1,7 @@
+[package]
+name = "weird-fuzz-ref"
+version = "0.1.0"
+edition = "2021"
+# No dependencies: the plugin's engine files are compiled in by path (src/main.rs), so nih-plug is not needed.
+[profile.release]
+debug = false

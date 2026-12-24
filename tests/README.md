@@ -59,3 +59,27 @@ clang++ -std=c++11 -O3 -funsafe-math-optimizations -ffp-contract=off -I../Rack-S
 clang++ -std=c++11 -O3 -funsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/coil_module_check.cpp -L../Rack-SDK -lRack -o build/coil_module_check
 DYLD_LIBRARY_PATH=../Rack-SDK build/coil_module_check
 ```
+
+# WEIRD FUZZ match test + module check
+
+`src/WeirdFuzz.hpp` is a port of `weird-fuzz/src/fuzz.rs` (the [WEIRD FUZZ](https://github.com/SpacekidLabs/weird-fuzz) plugin's engine).
+Its files are compiled in by path, so it needs the weird-fuzz repo next to this one (`../weird-fuzz`). 11 settings: as it opens, x2,
+ORDER alone, 1-BIT, RESTART and BACK, nothing turned up, everything changing while it runs (48, 44.1, 96 kHz)
+and mono. Compared: both outputs and the dry sound. `Engine(sr, true)` is how the module runs it (see the header).
+
+```bash
+cargo build --release --manifest-path tests/weird-fuzz-ref/Cargo.toml
+clang++ -std=c++11 -O3 -funsafe-math-optimizations -fno-unsafe-math-optimizations -ffp-contract=off -Isrc tests/weirdfuzz_match.cpp -o build/weirdfuzz_match
+for v in $(seq 0 10); do cmp <(tests/weird-fuzz-ref/target/release/weird-fuzz-ref $v) <(build/weirdfuzz_match $v) && echo "$v same"; done
+```
+
+All 11 are the same, bit for bit (WEIRD FUZZ 0.1.0).
+
+`tests/weirdfuzz_module_check.cpp` runs the module itself: its delay with and without x2, the plugin's sound,
+loudness, switching x2, one cable in, voices side by side, CV, silence, NaN on every jack, the 10 V limit,
+dragging and undo, CPU.
+
+```bash
+clang++ -std=c++11 -O3 -funsafe-math-optimizations -fno-unsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/weirdfuzz_module_check.cpp -L../Rack-SDK -lRack -o build/weirdfuzz_module_check
+DYLD_LIBRARY_PATH=../Rack-SDK build/weirdfuzz_module_check
+```

@@ -13,4 +13,5 @@ void init(Plugin* p) {
 	p->addModel(modelPhaser);
 	p->addModel(modelAliasFilter);
 	p->addModel(modelCoil);
+	p->addModel(modelWeirdFuzz);
 }

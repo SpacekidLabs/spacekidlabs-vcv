@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER**, **ALIAS FILTER** and **COIL**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER**, **ALIAS FILTER**, **COIL** and **WEIRD FUZZ**.
 
 ## FAX
 
@@ -167,3 +167,22 @@ oscillator is a C++ port of the [COIL](https://github.com/SpacekidLabs/coil) plu
 - **Right-click menu**: Ripple density and sweep, Tune, Output.
 
 `scripts/make_coil_svgs.py` draws its panel, faders and switch; `tests/coil_check.cpp` and `tests/coil_module_check.cpp` check the engine and the module.
+
+## WEIRD FUZZ
+
+A fuzz that bends every cycle of the sound before it distorts it, as a 10HP stereo poly effect. The engine is a
+C++ port of the [WEIRD FUZZ](https://github.com/SpacekidLabs/weird-fuzz) plugin's, the same sound sample for sample.
+
+<img src="docs/weird-fuzz-rack.png" alt="WEIRD FUZZ in VCV Rack" width="150" height="380">
+
+The words are the controls: drag one sideways, and its letters change the way the sound does. The red wave on top is one cycle after the bend and the crunch.
+
+- **SPOT, RESTART, BACK** (the small words) pick how each cycle is bent. SPOT winds it tight around one place: drag sideways for where, up and down for how tight. RESTART reads it 1 to 4 times too fast and starts it again. BACK plays it forwards, then backwards from the needle.
+- **CRUNCH**: 0 to 20 dB into a pair of diodes, **Si** (silicon and germanium) or **Ge** (germanium on both sides).
+- **×2**: click it for a second bend and crunch. **1-BIT**: click it for a 1-bit sound, drag it for the rate (1 to 16 kHz).
+- **ORDER** adds a fold after a smear, minus the same smear after the fold. **MIX** blends in the dry sound, in time with the wet.
+- About as loud as the dry sound whatever you turn. The outputs stay within ±10 V.
+- **Jacks**: CV for SPOT (10 % a volt, and it goes round; in RESTART and BACK it moves those), CRUNCH (2 dB a volt), 1-BIT and ORDER (10 % a volt); In L / In R (R normalled to L, poly up to 16), Out L / Out R. Bypass passes the input through.
+- It needs whole cycles to bend them, so the sound comes out about 27 ms late, 55 ms with ×2 on.
+
+`scripts/make_weirdfuzz_svgs.py` draws its panel; `tests/weirdfuzz_match.cpp` and `tests/weirdfuzz_module_check.cpp` check the engine and the module.
