@@ -83,3 +83,28 @@ dragging and undo, CPU.
 clang++ -std=c++11 -O3 -funsafe-math-optimizations -fno-unsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc tests/weirdfuzz_module_check.cpp -L../Rack-SDK -lRack -o build/weirdfuzz_module_check
 DYLD_LIBRARY_PATH=../Rack-SDK build/weirdfuzz_module_check
 ```
+
+# RASTER and RASTER X4 match test + module check
+
+`src/Raster.hpp` is a port of the [RASTER](https://github.com/SpacekidLabs/raster) plugin's engine (`src/engine.rs`,
+`fx.rs`, `pghi.rs`, `stamp.rs`, `limiter.rs`), for one slot (RASTER) or four (RASTER X4). `src/RasterHandles.hpp` is its
+`handles.rs`. `tests/raster_compare.sh` runs both: every effect on its own and the phases must be the same bit for bit;
+the whole engine uses another FFT (pffft), so there it prints the difference and the level.
+
+Needs the raster repo next to this one (`../raster`).
+
+```bash
+cargo build --release --manifest-path tests/raster-ref/Cargo.toml
+F="-std=c++11 -O3 -funsafe-math-optimizations -fno-unsafe-math-optimizations -ffp-contract=off -I../Rack-SDK/include -I../Rack-SDK/dep/include -Isrc -L../Rack-SDK -lRack"
+bash -c "clang++ tests/raster_match.cpp $F -o build/raster_match"
+tests/raster_compare.sh tests/raster-ref/target/release/raster-ref build/raster_match
+bash -c "clang++ tests/raster_check.cpp $F -o build/raster_check && DYLD_LIBRARY_PATH=../Rack-SDK build/raster_check"
+bash -c "clang++ tests/raster_module_check.cpp $F -o build/raster_module_check && DYLD_LIBRARY_PATH=../Rack-SDK build/raster_module_check"
+```
+
+RASTER 0.1.1: all 16 effects and 6 phase tests the same, bit for bit; six whole chains 51 to 103 dB under the
+sound apart, at the same level in every quarter second.
+
+`tests/raster_check.cpp` is the plugin's own engine tests. `tests/raster_module_check.cpp` runs both modules themselves:
+delay, mono and stereo, CV, clock, silence, sample rates, NaN on every jack, the 10 V limit, save and load, an old patch,
+handles, bars, typing, undo, CPU.

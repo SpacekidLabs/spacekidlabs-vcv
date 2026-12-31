@@ -14,3 +14,5 @@ extern Model* modelPhaser;
 extern Model* modelAliasFilter;
 extern Model* modelCoil;
 extern Model* modelWeirdFuzz;
+extern Model* modelRaster;
+extern Model* modelRasterX4;

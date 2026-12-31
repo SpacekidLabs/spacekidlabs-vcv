@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.0
+
+Two new modules: RASTER, image effects for sound, and RASTER X4, four of them one after the other.
+
 ## 2.8.0
 
 New module: WEIRD FUZZ, a fuzz that bends every cycle of the sound before it distorts it.

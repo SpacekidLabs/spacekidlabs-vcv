@@ -1,6 +1,6 @@
 # SpaceKidLabs for VCV Rack
 
-VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER**, **ALIAS FILTER**, **COIL** and **WEIRD FUZZ**.
+VCV Rack 2 modules by [SpaceKidLabs](https://spacekidlabs.com), in one plugin: **FAX**, **MARBLE**, **GENDY**, **ALIAS**, **PV SYNTH**, **ODD DIODE**, **PHASER**, **ALIAS FILTER**, **COIL**, **WEIRD FUZZ**, **RASTER** and **RASTER X4**.
 
 ## FAX
 
@@ -186,3 +186,32 @@ The words are the controls: drag one sideways, and its letters change the way th
 - It needs whole cycles to bend them, so the sound comes out about 27 ms late, 55 ms with ×2 on.
 
 `scripts/make_weirdfuzz_svgs.py` draws its panel; `tests/weirdfuzz_match.cpp` and `tests/weirdfuzz_module_check.cpp` check the engine and the module.
+
+## RASTER
+
+Image effects for sound, as a 12HP stereo effect. What comes in is drawn as a picture, time across and pitch up; an
+image effect edits the picture, and the edited picture is played. The engine is a C++ port of the
+[RASTER](https://github.com/SpacekidLabs/raster) plugin's; every effect gives the same picture, bit for bit.
+
+<img src="docs/raster-rack.png" alt="RASTER in VCV Rack" width="180" height="380">
+
+- **Screen**: the sound as it came in on the left, after the effect on the right. Black was there before, pink is what the effect added, grey what it took away.
+- **Effect**: click its name for the list, or the arrows for the next one: Blur, Sharpen, Edge, Shift, Shear, Rotate, Mirror, Pixel Sort, Shuffle, Posterize, Mask, Swirl, Grow, Feedback, Datamosh.
+- **Two knobs and Mix**: drag the round handles on the picture, or the bars. The knobs are named and shown in the effect's own units, and you can type in them too. A bar's mark is the knob, its strip what is heard with CV.
+- **Fast / Sharp**: Sharp hears low notes better, Fast is sooner. The sound comes out about 60 ms late, 31 ms on Fast.
+- **Jacks**: CV for the effect (0 to 10 V goes through all of them), both knobs and Mix (10 % a volt); **Clock** sets the tempo for Mask, Feedback and Datamosh; **Mosh** starts a new key in Datamosh; In L / In R (R normalled to L), Out L / Out R. Bypass passes the input through.
+- **Right-click menu**: the shape Mask uses, what a clock pulse is (1/16, 1/8, 1/4, 24 PPQN), the tempo without a clock, Output.
+
+## RASTER X4
+
+RASTER with four effects one after the other, as in the plugin, in 34HP.
+
+<img src="docs/raster-x4-rack.png" alt="RASTER X4 in VCV Rack" width="510" height="380">
+
+- **Screen**: the sound as it came in, then the picture after each effect. Click an empty picture to pick an effect for it.
+- Each effect has its own two knobs, Mix, a square that switches it off, and four CV jacks, named after what they move.
+- Feedback sends its echoes back to the first effect, so all four edit every repeat.
+- **Mix all** (the sound as it came in against all the edits, in time with each other) and **Output** (±24 dB), each with CV. A limiter holds the outputs at about 5 V, and shows what it takes off.
+- The sound comes out about 92 ms late, 47 ms on Fast. The rest is as on RASTER.
+
+`scripts/make_raster_svgs.py` draws both panels; `tests/raster_compare.sh`, `tests/raster_check.cpp` and `tests/raster_module_check.cpp` check the engine and the modules.

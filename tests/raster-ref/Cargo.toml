@@ -1,0 +1,12 @@
+[package]
+name = "raster-ref"
+version = "0.1.0"
+edition = "2021"
+# The plugin's engine files are compiled in by path (src/main.rs); nih_plug only for their `Enum` derive.
+[dependencies]
+nih_plug = { path = "../../../raster/vendor/nih_plug", default-features = false }
+realfft = "3.4"
+serde = { version = "1.0", features = ["derive"] }
+[profile.release]
+debug = false
+[workspace]

@@ -14,4 +14,6 @@ void init(Plugin* p) {
 	p->addModel(modelAliasFilter);
 	p->addModel(modelCoil);
 	p->addModel(modelWeirdFuzz);
+	p->addModel(modelRaster);
+	p->addModel(modelRasterX4);
 }
